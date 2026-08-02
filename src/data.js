@@ -1,0 +1,47 @@
+export const theme = {
+  forest: "#8f2121",
+  sand: "#fffaf0",
+  brass: "#edc241",
+  ink: "#23261F",
+  cream: "#ffffff",
+  rust: "#8C4A38",
+};
+
+export const listings = [
+  {
+    ref: "REF-014B",
+    title: "Modern Bungalow, Corner Lot",
+    location: "Mariveles, Bataan",
+    price: "₱6,850,000",
+    beds: 3,
+    baths: 2,
+    sqm: 145,
+    status: "For Sale",
+    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80",
+    description: "A bright, corner-lot bungalow with a wraparound porch, recently repainted, close to the town center and the elementary school.",
+  },
+  {
+    ref: "REF-021A",
+    title: "Seaview Townhouse",
+    location: "Mariveles, Bataan",
+    price: "₱4,200,000",
+    beds: 2,
+    baths: 2,
+    sqm: 98,
+    status: "For Sale",
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    description: "Two-storey townhouse with a partial sea view from the upper balcony, walking distance to the port road.",
+  },
+  {
+    ref: "REF-009C",
+    title: "Family Home, Quiet Subdivision",
+    location: "Balanga, Bataan",
+    price: "₱5,500,000",
+    beds: 4,
+    baths: 3,
+    sqm: 180,
+    status: "For Sale",
+    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    description: "Spacious 4-bedroom home in a gated subdivision, with a covered carport and a landscaped backyard.",
+  },
+];

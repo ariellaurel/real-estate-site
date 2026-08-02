@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import shirlyPhoto from "./assets/Shirly Alano.png";
 import {
-  Home,
+  Home as HomeIcon,
   MapPin,
   Phone,
   Mail,
@@ -14,6 +16,7 @@ import {
   Calendar,
   Share2,
 } from "lucide-react";
+import { theme, listings } from "./data.js";
 
 /* ============================================================
    LEARNING NOTES (read these as you go — delete before shipping)
@@ -34,61 +37,6 @@ import {
      stuff in {})        braces {} drop back into normal JS.
    ============================================================ */
 
-/* ---------- DESIGN TOKENS ----------
-   Centralizing colors/fonts here means you change the brand in
-   ONE place instead of hunting through every section. This is
-   the same instinct as putting constants at the top of a VB
-   module instead of hardcoding values everywhere. */
-const theme = {
-  forest: "#a82929", // primary dark (header, footer, headline text)
-  sand: "#EFE6D3", // page background
-  brass: "#A9793F", // accent (buttons, underlines, badges)
-  ink: "#23261F", // body text
-  cream: "#FBF8F2", // card backgrounds
-  rust: "#8C4A38", // sold badge
-};
-
-/* ---------- SAMPLE DATA ----------
-   In a real build, this would come from a database or a CMS
-   (Airtable, Sanity, a spreadsheet API — many freelance real
-   estate sites literally run on a connected Google Sheet).
-   For now it's a plain JS array so you can see the *shape*
-   of the data your UI expects. */
-const listings = [
-  {
-    ref: "REF-014B",
-    title: "Modern Bungalow, Corner Lot",
-    location: "Mariveles, Bataan",
-    price: "₱6,850,000",
-    beds: 3,
-    baths: 2,
-    sqm: 145,
-    status: "For Sale",
-    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80",
-  },
-  {
-    ref: "REF-021A",
-    title: "Seaview Townhouse",
-    location: "Mariveles, Bataan",
-    price: "₱4,200,000",
-    beds: 2,
-    baths: 2,
-    sqm: 98,
-    status: "For Sale",
-    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-  },
-  {
-    ref: "REF-009C",
-    title: "Family Home, Quiet Subdivision",
-    location: "Balanga, Bataan",
-    price: "₱5,500,000",
-    beds: 4,
-    baths: 3,
-    sqm: 180,
-    status: "For Sale",
-    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
-  },
-];
 
 const soldListings = [
   {
@@ -154,7 +102,7 @@ const updates = [
 /* ============================================================
    MAIN COMPONENT
    ============================================================ */
-export default function RealEstateSite() {
+function Home() {
   return (
     <div style={{ background: theme.sand, color: theme.ink }} className="min-h-screen w-full">
       {/* Google Fonts — a serif for personality (headlines), a clean
@@ -177,6 +125,18 @@ export default function RealEstateSite() {
       <Contact />
       <Footer />
     </div>
+  );
+}
+
+import { Routes, Route } from "react-router-dom";
+import ListingDetail from "./ListingDetail.jsx";
+
+export default function RealEstateSite() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/listings/:ref" element={<ListingDetail />} />
+    </Routes>
   );
 }
 
@@ -226,10 +186,10 @@ function Hero() {
           Licensed Real Estate Broker
         </p>
         <h1 className="font-display text-5xl leading-tight mb-6" style={{ color: theme.forest }}>
-          Buying or selling in Bataan shouldn't feel like guesswork.
+          Buying or selling in Corona shouldn't feel like guesswork.
         </h1>
         <p className="text-lg mb-8 max-w-md" style={{ color: theme.ink }}>
-          15 years closing deals across Mariveles, Balanga, and Orion —
+          15 years closing deals across Corona CA —
           straight answers, no pressure, paperwork handled properly.
         </p>
         <div className="flex gap-4">
@@ -283,7 +243,7 @@ function Listings() {
 // "function" returns visual markup instead of a calculated value.
 function ListingCard({ home }) {
   return (
-    <div className="rounded-sm overflow-hidden" style={{ background: theme.cream }}>
+    <Link to={`/listings/${home.ref}`} className="rounded-sm overflow-hidden" style={{ background: theme.cream }}>
       <div
         className="h-48 bg-cover bg-center"
         style={{ backgroundImage: `url(${home.img})` }}
@@ -313,7 +273,7 @@ function ListingCard({ home }) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -378,13 +338,13 @@ function About() {
         className="w-full h-96 rounded-sm bg-cover bg-center order-2 md:order-1"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80')",
+            `url(${shirlyPhoto})`,
         }}
       />
       <div className="order-1 md:order-2">
-        <SectionHeading eyebrow="About your agent" title="Elena Marasigan" />
+        <SectionHeading eyebrow="About your agent" title="Shirly O. Alano" />
         <p className="mt-6 mb-6 leading-relaxed">
-          Born and raised in Mariveles, Elena has spent the last 15 years
+          Born and raised in Mariveles, Shirly has spent the last 15 years
           helping local families buy their first homes and helping owners
           sell without the usual headaches — she handles the paperwork,
           the negotiations, and the follow-through personally.
@@ -510,17 +470,14 @@ function Contact() {
         <div className="mt-10 grid md:grid-cols-2 gap-10">
           <div style={{ color: theme.sand }} className="space-y-4">
             <p className="flex items-center gap-2">
-              <Phone size={16} /> +63 917 000 0000
+              <Phone size={16} /> (949) 836-6589
             </p>
             <p className="flex items-center gap-2">
-              <Mail size={16} /> elena@example.com
+              <Mail size={16} /> alanomyagent@gmail.com
             </p>
             <p className="flex items-center gap-2">
-              <MapPin size={16} /> Mariveles, Bataan, Philippines
+              <MapPin size={16} /> 1307 W Sixth St. Ste #207, Corona CA 92882
             </p>
-            <div className="flex gap-4 pt-2">
-              <Share2 size={20} />
-            </div>
           </div>
 
           {submitted ? (
@@ -540,6 +497,7 @@ function Contact() {
                 placeholder="Your name"
                 required
                 className="w-full p-3 rounded-sm text-sm"
+                style={{ background: theme.cream, color: theme.forest }}
               />
               <input
                 name="email"
@@ -549,6 +507,7 @@ function Contact() {
                 placeholder="Your email"
                 required
                 className="w-full p-3 rounded-sm text-sm"
+                style={{ background: theme.cream, color: theme.forest }}
               />
               <textarea
                 name="message"
@@ -558,6 +517,7 @@ function Contact() {
                 required
                 rows={4}
                 className="w-full p-3 rounded-sm text-sm"
+                style={{ background: theme.cream, color: theme.forest }}
               />
               <button
                 type="submit"
@@ -583,7 +543,7 @@ function Footer() {
   return (
     <footer style={{ background: theme.forest, color: theme.sand }} className="py-8 font-body">
       <div className="max-w-6xl mx-auto px-6 text-xs opacity-70 space-y-2">
-        <p>© 2026 Elena Marasigan Realty. PRC License No. 000000.</p>
+        <p>© 2026 Shirly O Alano. BRE License No. 02050188.</p>
         <p>Equal Housing Opportunity. All listings subject to prior sale or withdrawal.</p>
       </div>
     </footer>
